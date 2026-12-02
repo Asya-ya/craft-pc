@@ -27,11 +27,13 @@ const unbounded = Unbounded({
   display: "swap",
 });
 
+const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
+
 const builds = [
   {
     name: "CRAFT Green",
     label: "Максимум FPS",
-    image: "/images/build-green.jpg",
+    image: `${basePath}/images/build-green.jpg`,
     processor: "Ryzen 7 9800X3D",
     graphics: "GeForce RTX 5080 16 ГБ",
     memory: "32 ГБ DDR5 · 2 ТБ NVMe",
@@ -40,7 +42,7 @@ const builds = [
   {
     name: "CRAFT Redline",
     label: "Игры в 4K",
-    image: "/images/build-red.jpg",
+    image: `${basePath}/images/build-red.jpg`,
     processor: "Ryzen 7 9800X3D",
     graphics: "GeForce RTX 5080 16 ГБ",
     memory: "32 ГБ DDR5 · 2 ТБ NVMe",
@@ -49,7 +51,7 @@ const builds = [
   {
     name: "CRAFT Pink",
     label: "Фирменный стиль",
-    image: "/images/build-pink.jpg",
+    image: `${basePath}/images/build-pink.jpg`,
     processor: "Ryzen 7 7800X3D",
     graphics: "Radeon RX 9070 XT 16 ГБ",
     memory: "32 ГБ DDR5 · 2 ТБ NVMe",
@@ -84,7 +86,7 @@ export default function Home() {
         <div className="relative mx-auto flex h-20 w-full max-w-[1400px] items-center justify-end px-5 sm:px-8 lg:px-12">
           <a href="#top" aria-label="CraftPC — на главную" className="absolute left-5 top-2 h-24 w-40 sm:left-8 sm:h-28 sm:w-56 lg:left-12">
             <Image
-              src="/images/craftpc-logo.png"
+              src={`${basePath}/images/craftpc-logo.png`}
               alt="CraftPC"
               fill
               priority
@@ -153,7 +155,7 @@ export default function Home() {
           <div className="relative overflow-hidden rounded-[2rem] border border-white/10 bg-[#0f0f12] p-2 shadow-2xl shadow-black/60 sm:rounded-[2.5rem] sm:p-3">
             <div className="relative aspect-[4/3] overflow-hidden rounded-[1.55rem] sm:rounded-[2rem]">
               <Image
-                src="/images/build-pink.jpg"
+                src={`${basePath}/images/build-pink.jpg`}
                 alt="Игровая сборка CraftPC с розовой подсветкой"
                 fill
                 priority
@@ -424,7 +426,7 @@ export default function Home() {
           <div className="grid gap-12 lg:grid-cols-[0.7fr_1.3fr] lg:items-start">
             <div>
               <div className="relative size-20">
-                <Image src="/images/craftpc-mark.png" alt="CraftPC" fill sizes="80px" className="object-contain" />
+                <Image src={`${basePath}/images/craftpc-mark.png`} alt="CraftPC" fill sizes="80px" className="object-contain" />
               </div>
               <p className="mt-4 max-w-sm text-base leading-7 text-white/40">
                 Компьютеры для игр, работы и творчества
