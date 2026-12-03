@@ -1,10 +1,13 @@
 import Image from "next/image";
+import Link from "next/link";
 import { Unbounded } from "next/font/google";
 import { DeliveryMap } from "@/components/delivery-map";
+import { PublicProductCard } from "@/components/public-product-card";
 import { RevealOnScroll } from "@/components/reveal-on-scroll";
+import { SiteHeader } from "@/components/site-header";
+import { getPublicProducts } from "@/lib/public-products";
 import {
   BadgeCheck,
-  Box,
   Building2,
   Clock3,
   Cpu,
@@ -16,7 +19,6 @@ import {
   Send,
   ShieldCheck,
   ShoppingBag,
-  Sparkles,
   Truck,
   Wrench,
   Zap,
@@ -28,36 +30,6 @@ const unbounded = Unbounded({
 });
 
 const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
-
-const builds = [
-  {
-    name: "CRAFT Green",
-    label: "Максимум FPS",
-    image: `${basePath}/images/build-green.jpg`,
-    processor: "Ryzen 7 9800X3D",
-    graphics: "GeForce RTX 5080 16 ГБ",
-    memory: "32 ГБ DDR5 · 2 ТБ NVMe",
-    glow: "group-hover:shadow-[0_24px_70px_rgba(74,222,128,0.16)]",
-  },
-  {
-    name: "CRAFT Redline",
-    label: "Игры в 4K",
-    image: `${basePath}/images/build-red.jpg`,
-    processor: "Ryzen 7 9800X3D",
-    graphics: "GeForce RTX 5080 16 ГБ",
-    memory: "32 ГБ DDR5 · 2 ТБ NVMe",
-    glow: "group-hover:shadow-[0_24px_70px_rgba(248,61,83,0.16)]",
-  },
-  {
-    name: "CRAFT Pink",
-    label: "Фирменный стиль",
-    image: `${basePath}/images/build-pink.jpg`,
-    processor: "Ryzen 7 7800X3D",
-    graphics: "Radeon RX 9070 XT 16 ГБ",
-    memory: "32 ГБ DDR5 · 2 ТБ NVMe",
-    glow: "group-hover:shadow-[0_24px_70px_rgba(240,111,178,0.2)]",
-  },
-];
 
 const benefits = [
   {
@@ -77,39 +49,14 @@ const benefits = [
   },
 ];
 
-export default function Home() {
+export default async function Home() {
+  const featuredProducts = await getPublicProducts({ featuredOnly: true, limit: 3 });
+
   return (
     <main id="top" className="min-h-screen overflow-hidden bg-background text-foreground">
       <div className="site-grid pointer-events-none fixed inset-0 z-0 opacity-50" />
 
-      <header className="fixed inset-x-0 top-0 z-50 border-b border-white/10 bg-[#09090b]/65 shadow-[0_16px_50px_rgba(0,0,0,0.28)] backdrop-blur-2xl backdrop-saturate-150">
-        <div className="relative mx-auto flex h-20 w-full max-w-[1400px] items-center justify-end px-5 sm:px-8 lg:px-12">
-          <a href="#top" aria-label="CraftPC — на главную" className="absolute left-5 top-2 h-24 w-40 sm:left-8 sm:h-28 sm:w-56 lg:left-12">
-            <Image
-              src={`${basePath}/images/craftpc-logo.png`}
-              alt="CraftPC"
-              fill
-              priority
-              sizes="(max-width: 640px) 160px, 224px"
-              className="object-contain object-top drop-shadow-[0_14px_18px_rgba(0,0,0,0.4)]"
-            />
-          </a>
-
-          <nav className="absolute left-1/2 hidden -translate-x-1/2 items-center gap-8 text-sm font-medium uppercase tracking-[0.14em] text-white/60 lg:flex">
-            <a className="transition-colors hover:text-white" href="#builds">Сборки</a>
-            <a className="transition-colors hover:text-white" href="#advantages">Почему мы</a>
-            <a className="transition-colors hover:text-white" href="#delivery">Доставка</a>
-            <a className="transition-colors hover:text-white" href="#selection">Подбор ПК</a>
-          </nav>
-
-          <a
-            href="#selection"
-            className="border border-primary/40 bg-primary/10 px-4 py-3 text-sm font-semibold uppercase tracking-[0.12em] text-primary transition-colors hover:bg-primary hover:text-black sm:px-5"
-          >
-            Подобрать ПК
-          </a>
-        </div>
-      </header>
+      <SiteHeader />
 
       <section className="relative z-10 mx-auto grid min-h-screen w-full max-w-[1400px] items-center gap-14 px-5 pb-16 pt-36 sm:px-8 sm:pt-40 lg:grid-cols-[1.05fr_0.95fr] lg:px-12 lg:pb-20 lg:pt-36">
         <div className="relative z-10 max-w-2xl">
@@ -125,12 +72,12 @@ export default function Home() {
           </p>
 
           <div className="mt-10 flex flex-col gap-3 sm:flex-row">
-            <a
-              href="#builds"
+            <Link
+              href="/catalog"
               className="inline-flex h-14 items-center justify-center bg-primary px-7 text-sm font-semibold uppercase tracking-[0.14em] text-[#12070d] shadow-[0_0_35px_rgba(240,111,178,0.28)] transition-colors hover:bg-[#ff8fc9]"
             >
               Смотреть сборки
-            </a>
+            </Link>
             <a
               href="#selection"
               className="inline-flex h-14 items-center justify-center border border-white/15 bg-white/[0.04] px-7 text-sm font-semibold uppercase tracking-[0.14em] text-white transition-colors hover:border-primary/40 hover:bg-primary/10 hover:text-primary"
@@ -192,59 +139,31 @@ export default function Home() {
                 Выберите характер своего ПК
               </h2>
             </div>
-            <p className="max-w-md text-base leading-7 text-white/45">
-              Три визуальных направления. Конфигурацию каждой сборки можно адаптировать под ваш бюджет.
-            </p>
+            <div className="max-w-md md:text-right">
+              <p className="text-base leading-7 text-white/45">
+                Избранные готовые конфигурации. Характеристики и актуальная стоимость загружаются из каталога.
+              </p>
+              <Link href="/catalog" className="mt-4 inline-block text-sm font-semibold uppercase tracking-[0.14em] text-primary transition-colors hover:text-white">
+                Весь каталог
+              </Link>
+            </div>
           </div>
 
-          <div className="grid gap-5 lg:grid-cols-3">
-            {builds.map((build) => (
-              <article
-                key={build.name}
-                className={`group overflow-hidden rounded-[1.75rem] border border-white/[0.09] bg-card transition-[border-color,box-shadow] duration-500 hover:border-primary/35 ${build.glow}`}
-              >
-                <div className="relative aspect-[4/3] overflow-hidden">
-                  <Image
-                    src={build.image}
-                    alt={`${build.name}: ${build.processor}, ${build.graphics}`}
-                    fill
-                    sizes="(max-width: 1024px) 100vw, 33vw"
-                    className="transform-gpu object-cover transition-transform duration-700 ease-out group-hover:scale-[1.02]"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-card via-transparent to-transparent" />
-                  <span className="absolute left-4 top-4 rounded-full border border-white/15 bg-black/55 px-3 py-2 text-sm font-medium uppercase tracking-[0.12em] text-white/80 backdrop-blur-md">
-                    {build.label}
-                  </span>
-                </div>
-                <div className="p-6 sm:p-7">
-                  <div className="flex items-center justify-between gap-3">
-                    <h3 className="text-2xl font-semibold uppercase tracking-[0.08em]">{build.name}</h3>
-                    <Box className="size-5 text-primary" />
-                  </div>
-                  <div className="mt-5 space-y-3 border-y border-white/[0.08] py-5 text-sm">
-                    <div className="flex justify-between gap-4">
-                      <span className="text-white/40">Процессор</span>
-                      <span className="text-right font-medium text-white/85">{build.processor}</span>
-                    </div>
-                    <div className="flex justify-between gap-4">
-                      <span className="text-white/40">Видеокарта</span>
-                      <span className="text-right font-medium text-white/85">{build.graphics}</span>
-                    </div>
-                    <div className="flex justify-between gap-4">
-                      <span className="text-white/40">Память</span>
-                      <span className="text-right font-medium text-white/85">{build.memory}</span>
-                    </div>
-                  </div>
-                  <a
-                    href="#selection"
-                    className="mt-6 inline-flex h-12 w-full items-center justify-center border border-white/12 bg-white/[0.05] text-sm font-semibold uppercase tracking-[0.12em] transition-colors hover:border-primary/40 hover:bg-primary/10 hover:text-primary"
-                  >
-                    Узнать стоимость
-                  </a>
-                </div>
-              </article>
-            ))}
-          </div>
+          {featuredProducts.length ? (
+            <div className="grid items-stretch gap-5 lg:grid-cols-3">
+              {featuredProducts.map((product) => (
+                <PublicProductCard key={product.id} product={product} />
+              ))}
+            </div>
+          ) : (
+            <div className="rounded-[1.75rem] border border-white/[0.09] bg-card px-6 py-16 text-center">
+              <p className="text-xl font-semibold">Избранные сборки скоро появятся</p>
+              <p className="mt-2 text-sm text-white/40">Посмотрите все опубликованные компьютеры в каталоге.</p>
+              <Link href="/catalog" className="mt-6 inline-flex h-12 items-center justify-center bg-primary px-6 text-sm font-semibold uppercase tracking-[0.12em] text-[#12070d] transition-colors hover:bg-[#ff8fc9]">
+                Открыть каталог
+              </Link>
+            </div>
+          )}
         </div>
       </section>
 

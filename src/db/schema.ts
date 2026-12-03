@@ -39,6 +39,7 @@ export const products = sqliteTable(
     sku: text("sku"),
     title: text("title").notNull(),
     series: text("series"),
+    badgeLabel: text("badge_label"),
     status: text("status", { enum: productStatuses })
       .notNull()
       .default("draft"),
@@ -50,24 +51,23 @@ export const products = sqliteTable(
     shortDescription: text("short_description"),
     description: text("description"),
     cpu: text("cpu"),
-    cpuFamily: text("cpu_family"),
+    cpuShort: text("cpu_short"),
     gpu: text("gpu"),
-    gpuFamily: text("gpu_family"),
+    gpuShort: text("gpu_short"),
     motherboard: text("motherboard"),
+    motherboardShort: text("motherboard_short"),
     memory: text("memory"),
-    memoryGb: integer("memory_gb"),
-    memoryType: text("memory_type"),
+    memoryShort: text("memory_short"),
     storage: text("storage"),
-    storageGb: integer("storage_gb"),
+    storageShort: text("storage_short"),
     caseName: text("case_name"),
+    caseNameShort: text("case_name_short"),
     powerSupply: text("power_supply"),
+    powerSupplyShort: text("power_supply_short"),
     cooling: text("cooling"),
+    coolingShort: text("cooling_short"),
     operatingSystem: text("operating_system"),
     warrantyMonths: integer("warranty_months").notNull().default(24),
-    resolutionLabels: text("resolution_labels", { mode: "json" })
-      .$type<string[]>()
-      .notNull()
-      .default(sql`'[]'`),
     specifications: text("specifications", { mode: "json" })
       .$type<Record<string, string>>()
       .notNull()
@@ -96,14 +96,6 @@ export const products = sqliteTable(
     check(
       "products_old_price_non_negative",
       sql`${table.oldPriceRub} is null or ${table.oldPriceRub} >= 0`,
-    ),
-    check(
-      "products_memory_non_negative",
-      sql`${table.memoryGb} is null or ${table.memoryGb} >= 0`,
-    ),
-    check(
-      "products_storage_non_negative",
-      sql`${table.storageGb} is null or ${table.storageGb} >= 0`,
     ),
     check(
       "products_warranty_non_negative",

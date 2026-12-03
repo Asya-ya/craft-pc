@@ -40,6 +40,9 @@ yarn-error.log*
 /data/*.db
 /data/*.db-*
 
+# locally uploaded product images
+/public/uploads/
+
 # vercel
 .vercel
 

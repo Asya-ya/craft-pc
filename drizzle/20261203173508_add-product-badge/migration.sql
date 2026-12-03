@@ -1,0 +1,1 @@
+ALTER TABLE `products` ADD `badge_label` text;
